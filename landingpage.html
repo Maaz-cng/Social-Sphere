@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Sphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes bounce {0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+    .bounce {animation: bounce 0.3s;}
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+
+
+  <header class="w-full bg-gray-200 shadow mb-6 sticky top-0 z-50 rounded-b-lg">
+    <div class="max-w-2xl mx-auto px-4 py-5 flex items-center justify-between">
+      <h1 class="text-3xl font-bold text-gray-800">Social <span class="text-gray-600">Sphere</span></h1>
+      <p class="text-sm text-gray-600 italic hidden md:block">Connect. Share. Express.</p>
+    </div>
+  </header>
+
+  <div class="max-w-2xl mx-auto">
+
+    <div class="bg-gray-50 p-4 rounded-lg shadow mb-6 flex gap-4 items-center">
+      <input id="searchInput" type="text" placeholder="Search posts..."
+        class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-gray-400 focus:outline-none"/>
+      <select id="sortSelect" class="border p-2 rounded-lg focus:ring-2 focus:ring-gray-400 focus:outline-none">
+        <option value="latest">Latest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+
+    <div class="bg-gray-50 p-6 rounded-lg shadow mb-6 hover:shadow-md transition">
+      <h2 class="text-xl font-semibold mb-4 text-gray-700">Create a Post</h2>
+      <form id="postForm" class="space-y-4">
+        <textarea id="postText" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-gray-400 focus:outline-none"
+          rows="3" placeholder="Write something..."></textarea>
+        <input id="postImage" type="text" placeholder="Image URL (optional)"
+          class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-gray-400 focus:outline-none"/>
+
+        <div class="flex gap-2">
+          <button type="button" class="emoji-btn text-xl hover:scale-110 transition">😀</button>
+          <button type="button" class="emoji-btn text-xl hover:scale-110 transition">🔥</button>
+          <button type="button" class="emoji-btn text-xl hover:scale-110 transition">❤️</button>
+          <button type="button" class="emoji-btn text-xl hover:scale-110 transition">🎉</button>
+          <button type="button" class="emoji-btn text-xl hover:scale-110 transition">👍</button>
+        </div>
+        <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">Post</button>
+      </form>
+    </div>
+
+
+    <div id="postsContainer" class="space-y-4"></div>
+
+  </div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
